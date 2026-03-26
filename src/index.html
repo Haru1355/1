@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Генератор штрих-кодов</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bwip-js/4.7.0/bwip-js-min.js" integrity="sha512-MDtabmDetsQATsClilUhXqOmgQraxAmYDYWTaxzvAD9S0qaJJKMj/WqnxC7VnEAVULW637yr/KZGPbwdvArCJw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+</head>
+<body>
+    <div class="container">
+        <!-- Секция с генерацией штрих-кодов -->
+        <div class="section generator">
+            <h3> Генерация штрих-кодов</h3>
+            
+            <div class="barcode-grid">
+                <!-- EAN-13 -->
+                <div class="barcode-card">
+                    <h4>EAN-13</h4>
+                    <p class="hint">12-13 цифр</p>
+                    <input type="text" id="ean13-input" class="barcode-input" value="5901234123457">
+                    <button onclick="generateBarcode('ean13', 'ean13-input', 'ean13-output')" class="btn">Сгенерировать</button>
+                    <div id="ean13-output" class="barcode-output"></div>
+                </div>
+
+                <!-- Code 39 -->
+                <div class="barcode-card">
+                    <h4>Code 39</h4>
+                    <p class="hint">Цифры и заглавные буквы</p>
+                    <input type="text" id="code39-input" class="barcode-input" value="HELLO123">
+                    <button onclick="generateBarcode('code39', 'code39-input', 'code39-output')" class="btn">Сгенерировать</button>
+                    <div id="code39-output" class="barcode-output"></div>
+                </div>
+
+                <!-- Code 128 -->
+                <div class="barcode-card">
+                    <h4>Code 128</h4>
+                    <p class="hint">Цифры, буквы, спецсимволы</p>
+                    <input type="text" id="code128-input" class="barcode-input" value="ABC-123/xyz">
+                    <button onclick="generateBarcode('code128', 'code128-input', 'code128-output')" class="btn">Сгенерировать</button>
+                    <div id="code128-output" class="barcode-output"></div>
+                </div>
+
+                <!-- UPC-A -->
+                <div class="barcode-card">
+                    <h4>UPC-A</h4>
+                    <p class="hint">12 цифр</p>
+                    <input type="text" id="upca-input" class="barcode-input" value="123456789012">
+                    <button onclick="generateBarcode('upca', 'upca-input', 'upca-output')" class="btn">Сгенерировать</button>
+                    <div id="upca-output" class="barcode-output"></div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button onclick="saveAllBarcodes()" class="btn btn-success">Сохранить все PNG</button>
+            </div>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>
